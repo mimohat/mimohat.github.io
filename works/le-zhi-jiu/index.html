@@ -1,40 +1,34 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>乐之酒</title>
-<style>body{margin:0;font-family:'Songti SC','SimSun',serif;background:#f8f5ee;color:#3a352e;line-height:2;font-size:18px}
-@media(prefers-color-scheme:dark){body{background:#231e18;color:#ddd2c2}a{color:#d9b45b}}
+<style>
+:root{color-scheme:light dark}
+*{scrollbar-color:rgba(120,110,95,.5) transparent}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:rgba(120,110,95,.5);border-radius:5px}
+body{margin:0;font-size:18px;font-family:"Noto Serif SC","Songti SC",serif;color:#3a352e;background:#f8f5ee;line-height:1.9}
+.layout{display:flex;max-width:1180px;margin:0 auto}
+nav{background:#f1ebdd;width:260px;flex:none;padding:32px 20px;overflow:auto;box-sizing:border-box;border-right:1px solid #e5e0d5}
+nav h2.booktitle{font-size:19px;margin:0 0 16px;background:#d8c8a4;color:#5a4a10;padding:10px 12px;border-radius:0}
+nav a{display:block;color:#6b5f4c;background:rgba(255,255,255,.55);text-decoration:none;padding:5px 8px;font-size:14px;line-height:1.5;margin:2px 0;border-radius:0}
+nav a:hover{background:#f1ecdf}
+nav .lv3{margin-left:1.2em}nav .lv4{margin-left:2.2em}
+main{flex:1;min-width:0}
 .wrap{max-width:760px;margin:0 auto;padding:56px 24px 70px}
+h1,h2,h3,h4,h5,h6{color:#6b5214}
 h1{font-size:34px;letter-spacing:.12em;text-align:center;margin:0}
 .by{text-align:center;color:#8a7a5f;margin:8px 0 40px}
-.toc{border:1px solid #e0d6c2;border-radius:10px;padding:18px 26px;margin-bottom:44px;font-size:16px;line-height:1.9}
-.toc a{color:inherit;text-decoration:none}.toc a:hover{text-decoration:underline}
-.toc .lv3{margin-left:1.4em;font-size:15px;opacity:.85}
 h2{font-size:24px;margin:44px 0 14px}h3{font-size:20px;margin:34px 0 10px}
-p{margin:0 0 1.1em;text-indent:2em}blockquote{margin:1em 0;padding:.4em 1em;border-left:3px solid #c9b896;color:#6b5f4c}
-hr{border:0;text-align:center;margin:2.2em 0}hr::after{content:'· · ·';color:#a68f63;letter-spacing:.6em}
+p{margin:0 0 1.1em;text-indent:2em}
+strong{background:rgba(201,160,95,.22);padding:0 2px;border-radius:3px}
 mark{background:rgba(217,180,91,.3);color:inherit;padding:0 2px}
+blockquote{border-left:3px solid #d8cfae;margin:16px 0;padding:4px 16px;color:#555;background:#faf7ee}
+hr{border:none;border-top:2px solid #c9b98a;margin:28px 0}
 footer{text-align:center;font-family:'Courier New',monospace;font-size:13px;color:#8a7a5f;margin-top:60px}
-.layout{display:flex;max-width:1180px;margin:0 auto}
-nav{background:#f1ebdd;width:260px;flex:none;padding:32px 20px;overflow:auto;box-sizing:border-box;border-right:1px solid #e5e0d5;font-size:15px;line-height:1.7}
-nav h2.booktitle{font-size:19px;margin:0 0 16px;background:#d8c8a4;color:#5a4a10;padding:10px 12px}
-nav .byline{display:block;text-align:right;font-size:13px;font-weight:700;margin-top:2px}
-nav a{display:block;color:#6b5f4c;text-decoration:none;padding:4px 8px;border-radius:6px}
-nav a:hover{background:#f1ecdf}
-nav .lv3{margin-left:1.2em;font-size:14px}nav .lv4{margin-left:2.2em;font-size:13px;opacity:.85}
-main{flex:1;min-width:0}
-.wrap{max-width:760px}
 @media(min-width:761px){nav{position:fixed;top:0;bottom:0;left:max(0px,calc(50% - 590px))}main{margin-left:260px}}
 @media(max-width:760px){.layout{display:block}nav{width:auto;border-right:0;border-bottom:1px solid #e5e0d5;max-height:46vh}}
-@media(prefers-color-scheme:dark){nav{background:#2e2820;border-color:#3a2f24}nav a{color:#b8a888}nav h2.booktitle{background:#a68f63;color:#4a3d0a}}
-
-strong{background:rgba(201,160,95,.22);padding:0 2px;border-radius:3px;font-weight:700}
-blockquote{border-left:3px solid #d8cfae;background:#faf7ee;color:#555}
-hr{border:none;border-top:2px solid #c9b98a;margin:28px 0}hr::after{content:''}
-@media(prefers-color-scheme:dark){blockquote{background:#2a2119;color:#cbb99f;border-left-color:#5a4632}}
-
 @media(prefers-color-scheme:dark){
  body{background:#231e18;color:#ddd2c2}
  nav{background:#2e2820;border-right-color:#3a2f24}
- nav a{color:#b8a888}nav a:hover{background:#33291d}
+ nav a{background:rgba(0,0,0,.25);color:#b8a888}nav a:hover{background:#33291d}
  nav h2.booktitle{background:#a68f63;color:#4a3d0a}
  h1,h2,h3,h4,h5,h6{color:#d9b45b}
  a{color:#d9b45b}
@@ -43,18 +37,10 @@ hr{border:none;border-top:2px solid #c9b98a;margin:28px 0}hr::after{content:''}
  hr{border-top-color:#8a744a}
  .by,footer{color:#b8a888}
 }
-
-nav a{background:rgba(255,255,255,.55);padding:5px 8px;border-radius:6px;font-size:14px;line-height:1.5;margin:2px 0}
-nav a:hover{background:#f1ecdf}
-@media(prefers-color-scheme:dark){nav a{background:rgba(0,0,0,.25);color:#b8a888}nav a:hover{background:#33291d}}
-
-body{font-family:"Noto Serif SC","Songti SC",serif;line-height:1.9}
-h1,h2,h3,h4,h5,h6{color:#6b5214}
-nav a,nav summary,nav .vol{border-radius:0}
-nav a{color:#6b5f4c}
-@media(prefers-color-scheme:dark){h1,h2,h3,h4,h5,h6{color:#d9b45b}}
-</style></head><body><div class="layout"><nav><h2 class="booktitle">乐之酒</h2><div class="lv2"><a href="#part-正文" target="_blank" rel="noopener">正文</a></div><div class="lv2"><a href="#s1" target="_blank" rel="noopener">C0_正文</a></div><div class="lv3"><a href="#s2" target="_blank" rel="noopener">肇始</a></div><div class="lv2"><a href="#part-第一轮" target="_blank" rel="noopener">第一轮</a></div><div class="lv2"><a href="#s1" target="_blank" rel="noopener">C1_第一轮第一轮</a></div><div class="lv3"><a href="#s2" target="_blank" rel="noopener">第一轮</a></div><div class="lv2"><a href="#part-涅槃" target="_blank" rel="noopener">涅槃</a></div><div class="lv2"><a href="#s1" target="_blank" rel="noopener">C2_涅槃</a></div><div class="lv3"><a href="#s2" target="_blank" rel="noopener">涅槃</a></div></nav><main><div class="wrap">
-<h1>乐之酒</h1><div class="by">玖</div><h2 id="part-正文">正文</h2><p>----<br>source_db:<br>- 乐之酒</p>
+</style></head><body>
+<div class="layout"><nav><h2 class="booktitle">乐之酒</h2><div class="lv2"><a href="#part-正文" target="_blank" rel="noopener">正文</a></div><div class="lv2"><a href="#s1" target="_blank" rel="noopener">C0_正文</a></div><div class="lv3"><a href="#s2" target="_blank" rel="noopener">肇始</a></div><div class="lv2"><a href="#part-第一轮" target="_blank" rel="noopener">第一轮</a></div><div class="lv2"><a href="#s1" target="_blank" rel="noopener">C1_第一轮第一轮</a></div><div class="lv3"><a href="#s2" target="_blank" rel="noopener">第一轮</a></div><div class="lv2"><a href="#part-涅槃" target="_blank" rel="noopener">涅槃</a></div><div class="lv2"><a href="#s1" target="_blank" rel="noopener">C2_涅槃</a></div><div class="lv3"><a href="#s2" target="_blank" rel="noopener">涅槃</a></div></nav>
+<main><div class="wrap"><h1>乐之酒</h1><div class="by">玖</div>
+<h2 id="part-正文">正文</h2><p>----<br>source_db:<br>- 乐之酒</p>
 <hr>
 <h2 id="s1">C0_正文</h2>
 <h3 id="s2">肇始</h3>
