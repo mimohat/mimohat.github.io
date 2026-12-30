@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产出集 · mimoHat</title>
+<meta name="description" content="产出集">
+<style>
+  :root{
+    --bg:#faf8f4; --ink:#2b2620; --muted:#8a7f70; --line:#e4ddd1;
+    --accent:#a05c2c; --hover:#f1eadf;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#191613; --ink:#e8e0d2; --muted:#9a8d7a; --line:#332c24;
+           --accent:#d99a5b; --hover:#241f19; }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","SimSun",serif;
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:36px 24px 64px}
+  header{text-align:center; margin-bottom:56px}
+  h1{font-family:'Brush Script MT','Segoe Script','Snell Roundhand','Apple Chancery',cursive; font-size:64px; font-weight:400; letter-spacing:.02em; margin:0}
+  h1 .hat{color:var(--accent)}
+  .tagline{font-family:'Courier New',Courier,monospace; color:var(--muted); font-size:13px; letter-spacing:.3em; margin:-14px 0 0}
+  section{margin-bottom:44px}
+  h2{
+    font-size:22px; font-weight:600; letter-spacing:.34em;
+    margin:0; padding-bottom:10px; border-bottom:2px solid var(--line);
+  }
+  h2 a{color:var(--ink); text-decoration:none}
+  h2 a:hover{color:var(--accent)}
+  h2 .go{font-size:14px; color:var(--accent); letter-spacing:0; margin-left:10px}
+  .section-desc{color:var(--muted); font-size:14px; margin:10px 2px 4px}
+  ul{list-style:none; margin:0; padding:0}
+  li a{
+    display:flex; align-items:baseline; gap:14px;
+    padding:12px 10px; text-decoration:none; color:var(--ink);
+    border-bottom:1px dotted var(--line); border-radius:6px;
+    transition:background .15s;
+  }
+  li a:hover{background:var(--hover)}
+  .name{font-size:18px; letter-spacing:.06em; white-space:nowrap}
+  .desc{color:var(--muted); font-size:14px; flex:1}
+  .arrow{color:var(--accent); font-size:15px}
+  footer{
+    font-family:'Courier New',Courier,monospace;
+    margin-top:64px; text-align:center; color:var(--muted);
+    font-size:13px; letter-spacing:.2em;
+  }
+  @media (max-width:520px){
+    .wrap{padding-top:28px}
+    h1{font-size:52px}
+    .desc{display:none}
+    .name{flex:1}
+  }
+
+  .topnav{display:flex;gap:22px;justify-content:center;margin-bottom:40px;font-size:15px;letter-spacing:.2em}
+  .topnav a{color:var(--muted);text-decoration:none}
+  .topnav a:hover,.topnav a.on{color:var(--accent)}
+  .card{border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:28px;background:var(--hover)}
+  .card h3{margin:0 0 6px;font-size:16px;letter-spacing:.3em;color:var(--muted);font-weight:600}
+  .meta{font-family:'Courier New',monospace;font-size:13px;color:var(--muted);margin-bottom:10px}
+  .body{white-space:pre-wrap;font-size:17px}
+  button{font-family:inherit;font-size:15px;letter-spacing:.2em;padding:8px 22px;border:1px solid var(--accent);
+    color:var(--accent);background:transparent;border-radius:999px;cursor:pointer;margin-top:16px}
+  button:hover{background:var(--accent);color:var(--bg)}
+  .page-title{font-size:30px;letter-spacing:.34em;text-align:center;margin:0 0 8px;font-weight:600}
+  .page-sub{text-align:center;color:var(--muted);font-size:14px;letter-spacing:.2em;margin:0 0 36px}
+
+  .cards{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+  .navcard{flex:1 1 150px;border:1px solid var(--line);border-radius:12px;padding:26px 18px;
+    text-decoration:none;color:var(--ink);background:var(--hover);transition:border-color .15s,transform .15s}
+  .navcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .navcard .name{display:block;font-size:20px;letter-spacing:.08em;margin-bottom:6px}
+  .navcard .desc{display:block;color:var(--muted);font-size:14px}
+  .navcard .arrow{display:block;color:var(--accent);margin-top:14px;font-size:16px}
+
+  .shelf{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;align-items:flex-end;
+    padding:34px 10px 0;border-bottom:10px solid var(--line);margin-bottom:40px}
+  .book{width:152px;height:178px;border-radius:3px 8px 8px 3px;text-decoration:none;color:#fff;
+    position:relative;padding:20px 14px 16px 24px;display:flex;flex-direction:column;
+    box-shadow:0 10px 22px rgba(0,0,0,.22);transition:transform .18s}
+  .book:hover{transform:translateY(-8px)}
+  .book::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;
+    background:rgba(255,255,255,.35);box-shadow:3px 0 0 rgba(0,0,0,.14)}
+  .book .bname{font-size:19px;line-height:1.55;letter-spacing:.1em;font-weight:600}
+  .book .bdesc{margin-top:auto;align-self:flex-end;text-align:right;font-family:'Courier New',monospace;font-size:12px;opacity:.82;letter-spacing:.08em}
+  .book .bauthor{font-size:13px;letter-spacing:.14em;opacity:.85;margin-top:8px}
+  .b1{background:linear-gradient(150deg,#4a6741,#33482d)}
+  .b2{background:linear-gradient(150deg,#8c5a2b,#68401c)}
+  .b3{background:linear-gradient(150deg,#5d6e8c,#3f4d66)}
+  .b4{background:linear-gradient(150deg,#a04a3a,#77332a)}
+  .b5{background:linear-gradient(150deg,#6b4a6e,#4b3350)}
+
+  .bookrow{display:flex;gap:30px;align-items:flex-start;padding:30px 6px;border-bottom:1px dotted var(--line)}
+  .bookrow .book{flex:0 0 152px}
+  .bookrow .intro{flex:1;padding-top:6px}
+  .bookrow .intro p{margin:0 0 12px;font-size:16px}
+  .bookrow .intro .more{color:var(--accent);text-decoration:none;font-size:15px;letter-spacing:.16em}
+  @media (max-width:560px){.bookrow{flex-direction:column;gap:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bookrow"><a class="book b1" href="grammar/"><span class="bname">日文文法探究</span><span class="bauthor">帽子九顶</span><span class="bdesc">Note</span></a><div class="intro"><p>为自己学日语写的教材。不按词典罗列固定搭配，而是找所有现象的共性、抓住最核心的骨架，让所谓例外都能当场推导出来。初级三十章，从「から」开篇。</p><a class="more" href="grammar/">开始阅读 →</a></div></div><div class="bookrow"><a class="book b2" href="guide/"><span class="bname">中学英语作文教学指南</span><span class="bauthor">张纸</span><span class="bdesc">Novel</span></a><div class="intro"><p>一本教学小说。两个意识在作文之旅里对话，把改作文、写作文、教作文的方法藏进故事里：怎样从虚构作品建构真实作文，怎样把日常写成花。</p><a class="more" href="guide/">开始阅读 →</a></div></div><div class="bookrow"><a class="book b3" href="yuan-yi-liao/"><span class="bname">缘已了</span><span class="bauthor">帽子解决一切烦恼</span><span class="bdesc">Novel</span></a><div class="intro"><p>在晚上的街道茶馆里回归当下。现代都市小说版金刚经。</p><a class="more" href="yuan-yi-liao/">开始阅读 →</a></div></div><div class="bookrow"><a class="book b4" href="wumei-xiaofanqie/"><span class="bname">乌梅小番茄</span><span class="bauthor">张纸</span><span class="bdesc">Novel</span></a><div class="intro"><p>校园单元剧。一群老师和学生，一场找寻自我的旅程。</p><a class="more" href="wumei-xiaofanqie/">开始阅读 →</a></div></div><div class="bookrow"><a class="book b5" href="le-zhi-jiu/"><span class="bname">乐之酒</span><span class="bauthor">玖</span><span class="bdesc">Novel</span></a><div class="intro"><p>一生一世里的生生世世。境界之中，你我皆是演员。</p><a class="more" href="le-zhi-jiu/">开始阅读 →</a></div></div>
+  <footer>© 2026 mimohat</footer>
+</div>
+</body>
+</html>
